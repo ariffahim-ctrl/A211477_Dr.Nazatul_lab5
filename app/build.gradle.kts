@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.a211477_drnazatul_lab5"
+    namespace = "com.example.a211477_drnazatul_Project2"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.a211477_drnazatul_lab5"
+        applicationId = "com.example.a211477_drnazatul_Project2"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
@@ -70,4 +70,19 @@ dependencies {
     
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    // CameraX & ML Kit (for QR Scanning)
+    implementation("androidx.camera:camera-camera2:1.4.0")
+    implementation("androidx.camera:camera-lifecycle:1.4.0")
+    implementation("androidx.camera:camera-view:1.4.0")
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
+
+    // Retrofit & Gson (for Web API)
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // Firebase (for Cloud Persistence)
+    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+    implementation("com.google.firebase:firebase-firestore-ktx")
+
 }

@@ -1,22 +1,28 @@
-package com.example.a211477_drnazatul_lab5
+package com.example.a211477_drnazatul_Project2
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
-import com.example.a211477_drnazatul_lab5.data.AppDatabase
-import com.example.a211477_drnazatul_lab5.data.TodoRepository
-import com.example.a211477_drnazatul_lab5.viewmodel.UpSkillViewModel2
-import com.example.a211477_drnazatul_lab5.screens.MainScreen
-import com.example.a211477_drnazatul_lab5.screens.GoalScreen
-import com.example.a211477_drnazatul_lab5.screens.DetailScreen
-import com.example.a211477_drnazatul_lab5.screens.ProfileScreen
-import com.example.a211477_drnazatul_lab5.screens.SearchScreen
-import com.example.a211477_drnazatul_lab5.screens.TodoScreen
-import com.example.a211477_drnazatul_lab5.ui.theme.UpSkillTheme
+import com.example.a211477_drnazatul_Project2.data.AppDatabase
+import com.example.a211477_drnazatul_Project2.data.TodoRepository
+import com.example.a211477_drnazatul_Project2.viewmodel.UpSkillViewModel2
+import com.example.a211477_drnazatul_Project2.screens.MainScreen
+import com.example.a211477_drnazatul_Project2.screens.GoalScreen
+import com.example.a211477_drnazatul_Project2.screens.DetailScreen
+import com.example.a211477_drnazatul_Project2.screens.ProfileScreen
+import com.example.a211477_drnazatul_Project2.screens.SearchScreen
+import com.example.a211477_drnazatul_Project2.screens.TodoScreen
+import com.example.a211477_drnazatul_Project2.screens.ScannerScreen
+import com.example.a211477_drnazatul_Project2.ui.theme.UpSkillTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             UpSkillTheme {
                 val navController = rememberNavController()
+                val context = LocalContext.current
 
                 val upSkillViewModel: UpSkillViewModel = viewModel()
                 val uiState by upSkillViewModel.uiState.collectAsState()
@@ -36,6 +43,16 @@ class MainActivity : ComponentActivity() {
                     factory = UpSkillViewModel2.Factory(repository)
                 )
                 val todoList by upSkillViewModel2.todoListState.collectAsState()
+
+                val cameraPermissionLauncher = rememberLauncherForActivityResult(
+                    ActivityResultContracts.RequestPermission()
+                ) { isGranted ->
+                    if (isGranted) {
+                        navController.navigate("scanner")
+                    } else {
+                        Toast.makeText(context, "Permission Denied", Toast.LENGTH_SHORT).show()
+                    }
+                }
 
                 NavHost(
                     navController = navController,
@@ -51,7 +68,11 @@ class MainActivity : ComponentActivity() {
                             },
                             onNavigateToProfile = { navController.navigate("profile") },
                             onNavigateToSearch = { navController.navigate("search") },
-                            navController = navController
+                            onNavigateToSkills = { navController.navigate("skills") }, // Triggers skills destination
+                            onNavigateToScanner = {
+                                // Requests permissions cleanly and navigates to your scanner automatically
+                                cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                            }
                         )
                     }
                     composable("goal") {
@@ -80,12 +101,21 @@ class MainActivity : ComponentActivity() {
                             navController.popBackStack()
                         })
                     }
-                    composable("lab5") {
+                    composable("skills") {
                         TodoScreen(
                             todoList = todoList,
                             onAddTodo = { title -> upSkillViewModel2.addTodo(title) },
                             onDeleteTodo = { todo -> upSkillViewModel2.removeTodo(todo) },
-                            onBack = { navController.popBackStack() } // Back handler works perfectly now!
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+                    composable("scanner") {
+                        ScannerScreen(
+                            onCodeScanned = { result ->
+                                navController.popBackStack()
+                                Toast.makeText(context, "Scanned: $result", Toast.LENGTH_LONG).show()
+                            },
+                            onBack = { navController.popBackStack() }
                         )
                     }
                 }

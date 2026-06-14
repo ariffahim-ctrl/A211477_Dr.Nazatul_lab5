@@ -1,4 +1,4 @@
-package com.example.a211477_drnazatul_lab5
+package com.example.a211477_drnazatul_Project2
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,6 +19,6 @@ class ExampleInstrumentedTest {
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.example.a211477_drnazatul_lab5", appContext.packageName)
+        assertEquals("com.example.a211477_drnazatul_Project2", appContext.packageName)
     }
 }
