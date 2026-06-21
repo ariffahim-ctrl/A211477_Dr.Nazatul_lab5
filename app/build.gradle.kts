@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.devtools.ksp)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -76,13 +77,20 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.4.0")
     implementation("androidx.camera:camera-view:1.4.0")
     implementation("com.google.mlkit:barcode-scanning:17.3.0")
+    implementation("com.google.guava:guava:33.2.1-android")
 
-    // Retrofit & Gson (for Web API)
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    // Retrofit network handler & JSON parser
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
 
     // Firebase (for Cloud Persistence)
     implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
     implementation("com.google.firebase:firebase-firestore-ktx")
+
+    // Firebase Cloud Firestore Dependency
+    implementation("com.google.firebase:firebase-firestore-ktx:25.1.0")
+
+    // ADD THIS LINE FOR FIREBASE REALTIME DATABASE:
+    implementation("com.google.firebase:firebase-database-ktx:21.0.0")
 
 }
